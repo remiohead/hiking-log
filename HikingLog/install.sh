@@ -19,8 +19,12 @@ mkdir -p "${RESOURCES}"
 # Copy executable
 cp "${BUILD_DIR}/${APP_NAME}" "${MACOS}/${APP_NAME}"
 
-# Copy SPM resource bundle next to the executable (where Bundle.module looks for it)
-cp -R "${BUILD_DIR}/Hiking_Hiking.bundle" "${MACOS}/Hiking_Hiking.bundle"
+# Copy SPM resource bundle to the .app root. Bundle.module resolves to
+# Bundle.main.bundleURL/Hiking_Hiking.bundle, and for a .app Bundle.main.bundleURL
+# is the .app directory itself — not Contents/MacOS/.
+# rm -rf first so re-running doesn't nest the bundle inside itself.
+rm -rf "${APP_BUNDLE}/Hiking_Hiking.bundle" "${MACOS}/Hiking_Hiking.bundle"
+cp -R "${BUILD_DIR}/Hiking_Hiking.bundle" "${APP_BUNDLE}/Hiking_Hiking.bundle"
 
 # Copy app icon
 cp "HikingLog/Resources/AppIcon.icns" "${RESOURCES}/AppIcon.icns"
